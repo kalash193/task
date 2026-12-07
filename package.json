@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "cd web && npm run dev",
     "build": "cd web && npm run build",
-    "preview": "cd web && npm run preview"
+    "preview": "cd web && npm run preview",
+    "test": "cd web && npm test"
   }
 }

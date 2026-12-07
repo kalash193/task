@@ -5,6 +5,23 @@ A full-stack fresher job feed application built on the 325 fictional posts in `d
 - **Backend (`main.py`, `jobfeed/`)**: FastAPI service exposing `GET /jobs` (with `city`, `q`, and `fresher_only` filters) and serving the static fallback page in `frontend/`.
 - **Frontend (`web/`)**: React + TypeScript + Vite single-page application consuming `GET /jobs?fresher_only=true`.
 
+## Project structure
+
+```text
+├── data/jobs.json          # 325 fictional job listings
+├── frontend/index.html     # Static fallback served by FastAPI root (required by tests)
+├── jobfeed/                # Backend normalization, deduplication, and search logic
+├── main.py                 # FastAPI app (/jobs API + static mount)
+├── tests/                  # Supplied backend & API tests
+├── package.json            # Root convenience scripts (dev, build, preview, test)
+└── web/                    # React + TypeScript + Vite frontend application
+    ├── src/api/            # API client (jobs.ts)
+    ├── src/components/     # Reusable UI components (Header, FilterBar, JobCard, StateMessage)
+    ├── src/hooks/          # Data-fetching hook (useJobs.ts)
+    ├── src/types/          # TypeScript interfaces (job.ts)
+    └── src/utils/          # Filtering, formatting, and unit tests
+```
+
 ## Backend setup
 
 ```powershell

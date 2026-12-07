@@ -31,7 +31,10 @@ TRACKING_PARAMETERS = {
 }
 
 
-def load(path: str | Path = "data/jobs.json") -> list[dict[str, Any]]:
+DEFAULT_DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "jobs.json"
+
+
+def load(path: str | Path = DEFAULT_DATA_PATH) -> list[dict[str, Any]]:
     """Read the JSON job feed from *path*."""
     with open(path, encoding="utf-8") as feed_file:
         jobs = json.load(feed_file)

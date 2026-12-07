@@ -8,7 +8,8 @@ from fastapi.staticfiles import StaticFiles
 
 from jobfeed.feed import load, search
 
-ROOT = Path(__file__).resolve().parent
+BACKEND_DIR = Path(__file__).resolve().parent
+ROOT = BACKEND_DIR.parent
 JOBS: list[dict[str, Any]] = load(ROOT / "data" / "jobs.json")
 
 app = FastAPI(title="Job Feed API", version="1.0.0")
@@ -27,6 +28,6 @@ def get_jobs(
 # Keep the API route above this catch-all static mount so /jobs still reaches FastAPI.
 app.mount(
     "/",
-    StaticFiles(directory=ROOT / "frontend", html=True),
+    StaticFiles(directory=BACKEND_DIR / "static", html=True),
     name="frontend",
 )

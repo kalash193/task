@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { fetchFresherJobs } from "../api/jobs";
+import { fetchFresherJobs } from "../services/jobs";
 import type { Job } from "../types/job";
 
 type LoadStatus = "loading" | "success" | "error";

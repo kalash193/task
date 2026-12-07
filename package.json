@@ -2,9 +2,9 @@
   "name": "job-feed-starter",
   "private": true,
   "scripts": {
-    "dev": "cd web && npm run dev",
-    "build": "cd web && npm run build",
-    "preview": "cd web && npm run preview",
-    "test": "cd web && npm test"
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview",
+    "test": "cd frontend && npm test"
   }
 }

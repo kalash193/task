@@ -1,30 +1,73 @@
 # job-feed-starter
 
-A small job feed application built from the 325 fictional posts in `data/jobs.json`.
+A full-stack fresher job feed application built on the 325 fictional posts in `data/jobs.json`.
 
-## Run locally
+- **Backend (`main.py`, `jobfeed/`)**: FastAPI service exposing `GET /jobs` (with `city`, `q`, and `fresher_only` filters) and serving the static fallback page in `frontend/`.
+- **Frontend (`web/`)**: React + TypeScript + Vite single-page application consuming `GET /jobs?fresher_only=true`.
+
+## Backend setup
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
-python -m uvicorn main:app --reload
+python -m uvicorn main:app --reload --port 8000
 ```
 
-The mobile-first job page is available at `http://127.0.0.1:8000/`. The API is available at `/jobs`, and interactive API docs are at `/docs`.
+The API is available at `http://127.0.0.1:8000/jobs` and interactive docs at `http://127.0.0.1:8000/docs`.
 
-## Search API
+## Frontend setup (`web/`)
 
-The page loads fresher-only posts from `GET /jobs?fresher_only=true`, then filters them by city and partial title/company text in the browser. `GET /jobs` also accepts optional `city`, `q`, and `fresher_only` query parameters. City matching is case-insensitive and recognizes aliases; `q` partially matches the job title without regard to case. `fresher_only` defaults to `true`. Results are normalized, deduplicated, and sorted newest first.
+Requires Node.js 18+ and npm.
 
-Example: `GET /jobs?city=Pune&q=analyst&fresher_only=true`
+```powershell
+cd web
+npm install
+npm run dev
+```
+
+The React app runs at `http://localhost:5173`. During local development, `web/vite.config.ts` proxies `/jobs` requests to `http://127.0.0.1:8000`.
+
+## Run the complete project locally
+
+1. Start the FastAPI backend in one terminal:
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   python -m uvicorn main:app --reload --port 8000
+   ```
+2. Start the React frontend in a second terminal:
+   ```powershell
+   cd web
+   npm run dev
+   ```
+3. Open `http://localhost:5173` in your browser.
+
+## API integration details
+
+- `web/src/api/jobs.ts` fetches fresher-friendly jobs from `${VITE_API_BASE_URL}/jobs?fresher_only=true` (where `VITE_API_BASE_URL` defaults to `""` for same-origin or Vite proxy use).
+- `GET /jobs` also accepts optional `city`, `q`, and `fresher_only` query parameters; results are normalized, deduplicated, and sorted newest first.
+- Client-side filtering in `web/src/App.tsx` combines the search query (matching job title or company) and city dropdown, with a **Reset filters** action and loading/error/empty states.
 
 ## Tests
+
+Run the backend test suite from the repository root:
 
 ```powershell
 python -m pytest -q
 ```
 
-## Deploy to Vercel
+## Build & Deployment (Vercel)
 
-The root `main.py` exports the FastAPI `app`, which Vercel detects as a Python web application. Install the [Vercel CLI](https://vercel.com/docs/cli), sign in, then run `vercel` from the project directory. Confirm the generated preview URL, check the job page at `/`, and check the API at `/jobs` before promoting or sharing the deployment.
+### Frontend production build
+
+```powershell
+cd web
+npm run build
+```
+
+TypeScript type-checking (`tsc -b`) and Vite bundling output static assets to `web/dist/`.
+
+### Deploy to Vercel
+
+- **React frontend (`web/`)**: Create a Vercel project with Root Directory set to `web`, Framework Preset `Vite`, Build Command `npm run build`, and Output Directory `dist` (configured in `web/vercel.json`). Set `VITE_API_BASE_URL` in Vercel environment variables if the FastAPI backend is hosted on a separate origin (note: cross-origin deployment requires CORS headers on the backend or a proxy rewrite).
+- **Combined FastAPI + static fallback (root)**: The root `main.py` exports the FastAPI `app`, which Vercel detects as a Python web application serving `/` and `/jobs` from the same origin.

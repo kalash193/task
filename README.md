@@ -61,16 +61,13 @@ The React app runs at `http://localhost:5173`. During local development, `fronte
 
 ## Run the complete project locally
 
-1. Start the supporting FastAPI backend in Terminal 1:
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   python -m uvicorn main:app --app-dir backend --reload --port 8000
-   ```
-2. Start the React frontend in Terminal 2 (from the repository root):
-   ```powershell
-   npm run dev
-   ```
-3. Open `http://localhost:5173` in your browser.
+From the repository root, run:
+
+```powershell
+npm run dev
+```
+
+`frontend/scripts/dev.mjs` automatically starts the supporting FastAPI backend on `http://127.0.0.1:8000` (if it isn't already running) and launches the Vite dev server on `http://localhost:5173`. You can also start the backend separately in Terminal 1 (`python -m uvicorn main:app --app-dir backend --reload --port 8000`) and Vite in Terminal 2 (`npm run dev`).
 
 ## API integration details
 

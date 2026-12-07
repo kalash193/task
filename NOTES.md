@@ -4,5 +4,6 @@
 - Added safe filtering and newest-first ordering in `search`, plus a FastAPI `GET /jobs` endpoint with city, `q`, and `fresher_only` parameters.
 - Added search and HTTP validation tests; supplied tests remain unchanged.
 - Checked the API against the included JSON feed; malformed optional fields are ignored or treated as empty.
-- The root URL redirects to `/docs` so opening the deployed API domain shows the interactive API docs.
-- Limitations: the assignment's separate frontend track is outside this backend implementation; posts with unparseable dates sort last.
+- Added a mobile-first fresher feed page with city and role search; the page loads from the existing API.
+- Left out: frontend frameworks and external UI libraries; the page uses plain HTML, CSS, and JavaScript.
+- Limitation: posts with unparseable dates sort last.

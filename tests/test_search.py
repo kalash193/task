@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
@@ -66,9 +68,15 @@ def test_invalid_boolean_query_value_is_rejected():
         TypeAdapter(bool).validate_python("sometimes")
 
 
-def test_deployment_root_redirects_to_docs():
+def test_deployment_root_serves_frontend_page():
     import main
 
-    response = main.home()
-    assert response.status_code == 307
-    assert response.headers["location"] == "/docs"
+    mount = next(route for route in main.app.routes if route.name == "frontend")
+    assert mount.name == "frontend"
+    page_path = Path(mount.app.directory) / "index.html"
+    assert page_path.exists()
+    with page_path.open(encoding="utf-8") as page_file:
+        page = page_file.read()
+    assert 'id="city-filter"' in page
+    assert 'id="role-search"' in page
+    assert 'fetch("/jobs?fresher_only=true"' in page

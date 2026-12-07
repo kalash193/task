@@ -4,37 +4,19 @@ import { Header } from "./components/Header";
 import { JobCard } from "./components/JobCard";
 import { StateMessage } from "./components/StateMessage";
 import { useJobs } from "./hooks/useJobs";
+import { extractUniqueCities, filterJobs } from "./utils/filterJobs";
 
 export function App() {
   const { jobs, status, errorMessage, reload } = useJobs();
   const [query, setQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
 
-  const cities = useMemo(() => {
-    const unique = new Set<string>();
-    for (const job of jobs) {
-      if (typeof job.city === "string" && job.city.trim()) {
-        unique.add(job.city.trim());
-      }
-    }
-    return Array.from(unique).sort((a, b) => a.localeCompare(b));
-  }, [jobs]);
+  const cities = useMemo(() => extractUniqueCities(jobs), [jobs]);
 
-  const filteredJobs = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    return jobs.filter((job) => {
-      const title =
-        typeof job.title === "string" ? job.title.toLocaleLowerCase() : "";
-      const company =
-        typeof job.company === "string" ? job.company.toLocaleLowerCase() : "";
-      const matchesText =
-        !normalizedQuery ||
-        title.includes(normalizedQuery) ||
-        company.includes(normalizedQuery);
-      const matchesCity = !selectedCity || job.city?.trim() === selectedCity;
-      return matchesText && matchesCity;
-    });
-  }, [jobs, query, selectedCity]);
+  const filteredJobs = useMemo(
+    () => filterJobs(jobs, query, selectedCity),
+    [jobs, query, selectedCity],
+  );
 
   const hasActiveFilters = query.trim().length > 0 || selectedCity !== "";
 

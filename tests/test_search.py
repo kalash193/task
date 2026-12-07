@@ -64,3 +64,11 @@ def test_api_route_filters_and_registers_get(monkeypatch):
 def test_invalid_boolean_query_value_is_rejected():
     with pytest.raises(ValidationError):
         TypeAdapter(bool).validate_python("sometimes")
+
+
+def test_deployment_root_redirects_to_docs():
+    import main
+
+    response = main.home()
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"

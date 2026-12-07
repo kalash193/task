@@ -11,7 +11,7 @@ python -m pip install -r requirements-dev.txt
 python -m uvicorn main:app --reload
 ```
 
-The API is available at `http://127.0.0.1:8000/jobs`; interactive API docs are at `/docs`.
+The API is available at `http://127.0.0.1:8000/jobs`; the root URL redirects to interactive API docs at `/docs`.
 
 ## Search API
 
